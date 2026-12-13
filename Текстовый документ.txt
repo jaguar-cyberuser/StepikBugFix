@@ -1,0 +1,32 @@
+cd ../BugFix
+mkdir project-recovery
+git init
+git config --local user.name 'Gulnaz'
+git config --local user.email 'gulnaz@gmail.com'
+
+touch app-config.json
+git status
+git add .
+git commit -m "Initial: damaged config from Koschey"
+git status
+
+rm app-config.json
+touch backup-config.json
+git status
+git add .
+git commit -m "Recovery: restored working config from backup"
+
+git log
+git log --oneline
+git diff 2195a20
+
+touch .gitignore
+nano .gitignore
+	*.temp
+	*.log
+	secret-*
+	koschey-*
+git status
+git add .
+git commit -m "add .gitignore"
+git status
